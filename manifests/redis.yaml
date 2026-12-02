@@ -21,6 +21,6 @@ kind: Service
 metadata:
   name: redis
 spec:
-  selector: { app: redis }
+  selector: { app: redis } # 라벨을 붙여서 해당 라벨이 붙은 pod 들을 추적할 수 있다.
   ports:
     - port: 6379
