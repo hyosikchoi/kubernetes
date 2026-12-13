@@ -6,7 +6,7 @@ type: Opaque
 stringData:                 # stringData는 평문으로 쓰면 k8s가 base64로 저장
   POSTGRES_USER: postgres
   POSTGRES_PASSWORD: localpass
-  POSTGRES_DB: rise_k
+  POSTGRES_DB: patient
 ---
 apiVersion: v1
 kind: Service
@@ -36,7 +36,7 @@ spec:
     spec:
       containers:
         - name: postgres
-          image: pgvector/pgvector:pg16
+          image: postgres:16
           ports:
             - containerPort: 5432
           envFrom:
