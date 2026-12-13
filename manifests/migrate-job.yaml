@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+spec:
+  backoffLimit: 0                 # 실패하면 재시도하지 않음 (로그 확인이 쉽도록)
+  ttlSecondsAfterFinished: 3600   # 끝나고 1시간 뒤 Job 자동 삭제
+  template:
+    spec:
+      restartPolicy: Never        # Job은 Never 또는 OnFailure만 가능
+      containers:
+        - name: migrate
+          image: rise-k-backend:local
+          imagePullPolicy: Never  # 레지스트리에서 받지 말고 노드에 있는 이미지 사용
+          command: ["./deploys/entrypoint_migrate.sh"]
+          envFrom:
+            - secretRef:
+                name: rise-k-env
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { memory: 1Gi }
